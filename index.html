@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Soul Service • 3x–10x</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<style>
+:root{
+  --bg:#0a0f1e; --panel:#0e1530; --accent:#14f195;
+  --pink:#ff2e88; --cyan:#00d4ff;
+  --text:#e9f0ff; --muted:#9bb0d3;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; min-height:100vh;
+  display:flex; align-items:center; justify-content:center;
+  background:radial-gradient(1200px 600px at 20% 10%, #081027, #050914);
+  font-family:Inter,system-ui; color:var(--text);
+}
+.app{
+  width:100%; max-width:560px;
+  background:linear-gradient(180deg,#0e1530,#050914);
+  border-radius:16px; overflow:hidden;
+  border:1px solid rgba(0,212,255,.18);
+}
+.header{
+  padding:16px; text-align:center;
+  border-bottom:1px solid rgba(0,212,255,.15);
+}
+.title{
+  font-size:22px; font-weight:800; color:#ff4ca2;
+  text-shadow:0 0 12px rgba(255,76,162,.5);
+}
+.grid{
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:14px; padding:16px;
+}
+.card{
+  background:var(--panel);
+  border-radius:12px; padding:14px;
+  border:1px solid rgba(20,241,149,.25);
+}
+.label{
+  font-size:11px; letter-spacing:.15em; color:var(--muted);
+}
+.odd{
+  font-size:26px; font-weight:800;
+  color:var(--accent);
+  text-shadow:0 0 12px rgba(20,241,149,.6);
+}
+.row{
+  display:flex; justify-content:space-between; margin-top:8px;
+}
+.time{font-weight:700; color:#b9d6ff}
+.controls{padding:0 16px 16px}
+.btn{
+  width:100%; padding:14px;
+  border:none; border-radius:12px;
+  background:linear-gradient(180deg,#ff2e88,#ff5fa6);
+  font-weight:800; color:white;
+  cursor:pointer;
+}
+.btn:disabled{opacity:.6}
+.footer{
+  padding:10px 16px;
+  font-size:12px; color:#8fa9d9;
+  border-top:1px solid rgba(0,212,255,.12);
+  display:flex; justify-content:space-between;
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+  <div class="header">
+    <div class="title">Soul Service</div>
+  </div>
+
+  <div class="grid">
+    <div class="card"><div class="label">odd</div><div class="odd" id="odd1">x—</div><div class="row"><span>time</span><span class="time" id="time1">—</span></div></div>
+    <div class="card"><div class="label">odd</div><div class="odd" id="odd2">x—</div><div class="row"><span>time</span><span class="time" id="time2">—</span></div></div>
+    <div class="card"><div class="label">odd</div><div class="odd" id="odd3">x—</div><div class="row"><span>time</span><span class="time" id="time3">—</span></div></div>
+    <div class="card"><div class="label">odd</div><div class="odd" id="odd4">x—</div><div class="row"><span>time</span><span class="time" id="time4">—</span></div></div>
+  </div>
+
+  <div class="controls">
+    <button class="btn" id="generateBtn">Generate</button>
+  </div>
+
+  <div class="footer">
+    <span>v1.1 • No Gap • 3x–10x</span>
+    <span id="status">Ready</span>
+  </div>
+</div>
+
+<script>
+/* ===== NO GAP • 3x–10x ONLY ===== */
+const rand=(a,b)=>Math.random()*(b-a)+a;
+const fmt=t=>t.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+
+let isAnimating=false;
+
+function shapeOdds(){
+  // 🔥 STRICT 3.00x – 10.00x
+  return [
+    rand(3.00,4.50),
+    rand(4.00,6.50),
+    rand(3.00,5.00),
+    rand(5.50,9.90)
+  ].map(v=>v.toFixed(2));
+}
+
+function animate(id,val,cb){
+  let el=document.getElementById(id), c=0, t=parseFloat(val);
+  const step=t/35;
+  const i=setInterval(()=>{
+    c+=step;
+    if(c>=t){
+      clearInterval(i);
+      el.textContent=`x${t.toFixed(2)}`;
+      cb&&cb();
+    }else{
+      el.textContent=`x${c.toFixed(2)}`;
+    }
+  },28);
+}
+
+function generate(){
+  if(isAnimating) return;
+  isAnimating=true;
+  document.getElementById('generateBtn').disabled=true;
+
+  const odds=shapeOdds();
+  const now=fmt(new Date());
+
+  odds.forEach((o,i)=>{
+    document.getElementById(`odd${i+1}`).textContent='x0.00';
+    document.getElementById(`time${i+1}`).textContent='—';
+    setTimeout(()=>{
+      animate(`odd${i+1}`,o,()=>{
+        document.getElementById(`time${i+1}`).textContent=now;
+      });
+    },i*220);
+  });
+
+  document.getElementById('status').textContent='Generated';
+  setTimeout(()=>{
+    isAnimating=false;
+    document.getElementById('generateBtn').disabled=false;
+  },2000);
+}
+
+generate();
+document.getElementById('generateBtn').onclick=generate;
+</script>
+</body>
+</html>
